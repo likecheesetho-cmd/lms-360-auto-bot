@@ -1,0 +1,127 @@
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LMS 360 AUTO BOT</title>
+<meta name="description" content="LMS 360 AUTO BOT - Công cụ hỗ trợ tìm bài chưa hoàn thành trên LMS 360.">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;color:white;
+ background:linear-gradient(135deg,#090e25,#172554,#312e81);
+ min-height:100vh;
+}
+header{
+ padding:22px 8%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #ffffff22;
+}
+.logo{font-size:22px;font-weight:bold;color:#a5b4fc}
+.tag{color:#c4b5fd;font-size:13px}
+main{max-width:950px;margin:65px auto;padding:20px}
+.hero{text-align:center}
+.hero h1{font-size:clamp(35px,7vw, sixty);font-size:clamp(35px,7vw,60px);margin:15px 0}
+.hero h1 span{color:#a5b4fc}
+.hero p{color:#cbd5e1;line-height:1.7}
+.btn{
+ display:inline-block;border:0;border-radius:12px;
+ padding:14px 22px;background:#6366f1;color:white;
+ font-weight:bold;cursor:pointer;margin:10px 5px;
+}
+.btn:hover{background:#818cf8}
+.card{
+ background:#ffffff12;border:1px solid #ffffff25;
+ padding:24px;border-radius:20px;margin-top:25px;
+ box-shadow:0 12px 35px #0003;
+}
+h2{color:#c4b5fd}
+.step{padding:13px;margin:10px 0;background:#ffffff0c;border-radius:10px}
+code{color:#a5f3fc}
+textarea{
+ width:100%;height:180px;background:#0b1025;color:#a5f3fc;
+ border:1px solid #64748b;border-radius:10px;padding:12px;
+}
+footer{text-align:center;color:#94a3b8;padding:30px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🤖 LMS 360 AUTO BOT</div>
+ <div class="tag">LEARNING ASSISTANT</div>
+</header>
+
+<main>
+ <section class="hero">
+  <div style="font-size:55px">🚀</div>
+  <h1>LMS 360 <span>AUTO BOT</span></h1>
+  <p>Công cụ hỗ trợ tìm kiếm những hoạt động chưa hoàn thành<br>
+  trên trang LMS 360 một cách thuận tiện.</p>
+  <button class="btn" onclick="document.getElementById('guide').scrollIntoView({behavior:'smooth'})">
+   BẮT ĐẦU NGAY ↓
+  </button>
+ </section>
+
+ <section class="card" id="guide">
+  <h2>✨ Hướng dẫn sử dụng</h2>
+  <div class="step">01. Đăng nhập LMS 360 bằng tài khoản của bạn.</div>
+  <div class="step">02. Cài mã hỗ trợ vào dấu trang trình duyệt.</div>
+  <div class="step">03. Mở trang hoạt động LMS rồi nhấn RUN để quét.</div>
+  <div class="step">04. Nhấn STOP khi muốn dừng.</div>
+  <p style="color:#fcd34d">
+   Lưu ý: Công cụ chỉ kiểm tra nội dung đang hiển thị trên trang,
+   không tự động làm hoặc nộp bài.
+  </p>
+ </section>
+
+ <section class="card">
+  <h2>📌 Mã hỗ trợ RUN / STOP</h2>
+  <p>Sao chép mã bên dưới để tạo dấu trang hỗ trợ trên trình duyệt:</p>
+  <textarea id="bookmarkCode" readonly></textarea>
+  <button class="btn" onclick="copyCode()">📋 SAO CHÉP MÃ</button>
+  <p id="notice" style="color:#86efac"></p>
+ </section>
+</main>
+
+<footer>© 2026 LMS 360 AUTO BOT · Learning Assistant</footer>
+
+<script>
+const code = `javascript:(()=>{ 
+document.getElementById('lms-helper')?.remove();
+const p=document.createElement('div');
+p.id='lms-helper';
+p.style='position:fixed;z-index:999999;right:20px;top:80px;width:270px;padding:18px;background:#151d3b;color:white;border:2px solid #818cf8;border-radius:16px;font:14px Arial;box-shadow:0 8px 30px #0008';
+p.innerHTML='<b style="font-size:18px">🤖 LMS 360 BOT</b><p><button id="lrun">▶ AUTO RUN</button> <button id="lstop">■ STOP</button></p><div id="lstatus">● READY</div><pre id="lresults" style="white-space:pre-wrap;max-height:220px;overflow:auto"></pre><button id="lclose">ĐÓNG</button>';
+document.body.appendChild(p);
+const style=document.createElement('style');
+style.textContent='#lms-helper button{padding:9px;margin:3px;border:0;border-radius:7px;cursor:pointer;background:#6366f1;color:white;font-weight:bold}';
+p.appendChild(style);
+let stopped=false;
+p.querySelector('#lrun').onclick=()=>{
+stopped=false;
+p.querySelector('#lstatus').textContent='ĐANG QUÉT...';
+const lines=document.body.innerText.split(/\\\\n+/).map(x=>x.trim()).filter(Boolean);
+const matches=lines.filter(x=>/chưa làm|chưa hoàn thành|chưa nộp|chưa bắt đầu|not started|incomplete|pending/i.test(x));
+p.querySelector('#lresults').textContent=matches.length?matches.map((x,i)=>(i+1)+'. '+x).join('\\\\n'):'Không tìm thấy nội dung phù hợp trên trang hiện tại.';
+p.querySelector('#lstatus').textContent='Đã quét xong: '+matches.length+' dòng';
+};
+p.querySelector('#lstop').onclick=()=>{stopped=true;p.querySelector('#lstatus').textContent='ĐÃ DỪNG';};
+p.querySelector('#lclose').onclick=()=>p.remove();
+})();`;
+
+document.getElementById('bookmarkCode').value=code;
+
+function copyCode(){
+ const box=document.getElementById('bookmarkCode');
+ box.select();
+ navigator.clipboard.writeText(box.value).then(()=>{
+  document.getElementById('notice').textContent='Đã sao chép mã!';
+ }).catch(()=>{
+  document.getElementById('notice').textContent='Hãy nhấn Ctrl+C để sao chép.';
+ });
+}
+</script>
+</body>
+</html>
+
